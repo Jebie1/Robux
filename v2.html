@@ -1,0 +1,539 @@
+<html lang="en">
+<head>
+  <meta charset="utf-8"/>
+  <meta content="width=device-width, initial-scale=1" name="viewport"/>
+  <title>Configure BeGiner_01</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.3/css/all.min.css" rel="stylesheet"/>
+  <style>
+    .font-extrabold {
+      font-weight: 800;
+    }
+    /* Modal background */
+    .modal {
+      display: none;
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background-color: rgba(0, 0, 0, 0.5);
+      z-index: 100;
+      justify-content: center;
+      align-items: center;
+    }
+    /* Modal content */
+    .modal-content {
+      background-color: #f7f8f8;
+      width: 90%;
+      max-width: 400px;
+      border-radius: 8px;
+      overflow: hidden;
+      box-shadow: 0 4px 10px rgba(0, 0, 0, 0.2);
+    }
+    /* Search results container */
+    #searchResults {
+      max-height: 200px;
+      overflow-y: auto;
+      margin-top: 10px;
+    }
+    /* Animation for modal */
+    @keyframes fadeIn {
+      from { opacity: 0; }
+      to { opacity: 1; }
+    }
+    .modal.show {
+      display: flex;
+      animation: fadeIn 0.3s;
+    }
+    
+    /* Success notification */
+    .success-notification {
+      position: fixed;
+      top: -100px;
+      left: 0;
+      width: 100%;
+      background-color: #4CAF50;
+      color: white;
+      text-align: center;
+      padding: 15px;
+      font-weight: bold;
+      z-index: 1000;
+      transition: top 0.5s ease;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 2px 5px rgba(0,0,0,0.2);
+    }
+    .success-notification.show {
+      top: 0;
+    }
+    .robux-logo {
+      height: 20px;
+      margin-right: 10px;
+    }
+  </style>
+</head>
+<body class="bg-[#e6e7e8] font-sans text-[#1c1c1c]">
+  <!-- Success Notification -->
+  <div class="success-notification" id="successNotification">
+    <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/0/09/Robux_2019_Logo_Black.svg/1200px-Robux_2019_Logo_Black.svg.png" class="robux-logo" alt="Robux">
+    <span id="notificationText"></span>
+  </div>
+
+  <div class="max-w-md mx-auto min-h-screen flex flex-col">
+    <!-- Top bar with close icon -->
+    <div class="bg-[#d3d5d7] flex items-center px-4 py-3">
+      <button aria-label="Close" class="text-[#7a7a7a] text-3xl leading-none">
+        ×
+      </button>
+    </div>
+    <!-- Header with back arrow and title -->
+    <div class="bg-[#e6e7e8] flex items-center px-4 py-3 border-b border-[#d3d5d7]">
+      <button aria-label="Back" class="text-[#7a7a7a] text-2xl leading-none mr-4">
+        ‹
+      </button>
+      <h2 class="text-center flex-1 text-lg font-semibold">
+        Groups
+      </h2>
+      <div class="w-6"></div>
+    </div>
+    <!-- Main content -->
+    <div class="bg-[#f7f8f8] px-5 pt-5 pb-6 space-y-2">
+      <h1 class="font-extrabold text-2xl leading-tight">
+        Configure BeGiner_01
+      </h1>
+      <p class="text-base font-semibold">
+        By TGS
+      </p>
+      <div class="flex justify-between items-center text-base font-normal">
+        <div class="flex items-center space-x-1">
+          <span>Group Funds:</span>
+          <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/0/09/Robux_2019_Logo_Black.svg/1200px-Robux_2019_Logo_Black.svg.png" class="h-4" alt="Robux">
+          <span id="groupFunds">1,642</span>
+        </div>
+        <button class="flex items-center space-x-1 text-base font-normal text-[#1c1c1c]">
+          <span>Back to Group</span>
+          <span class="text-xl leading-none">→</span>
+        </button>
+      </div>
+      <!-- Dropdowns -->
+      <select aria-label="Revenue" class="w-full rounded-md border border-[#a3a3a3] text-[#6b6b6b] text-lg px-4 py-2">
+        <option>Revenue</option>
+      </select>
+      <select aria-label="Payouts" class="w-full rounded-md border border-[#a3a3a3] text-[#6b6b6b] text-lg px-4 py-2">
+        <option>Payouts</option>
+      </select>
+    </div>
+    <!-- Tabs -->
+    <div class="flex border-b border-[#d3d5d7] bg-white text-sm font-semibold text-[#1c1c1c]">
+      <button class="flex-1 py-2">Recurring Payout</button>
+      <button class="flex-1 py-2 border-b-4 border-[#1c1c1c]">One-time Payout</button>
+    </div>
+    <!-- One-time Payout content -->
+    <div class="bg-[#f7f8f8] px-5 pt-5 pb-6 space-y-3 flex-grow">
+      <h3 class="font-extrabold text-lg">One-time Payout</h3>
+      <div class="flex items-center space-x-3 text-base font-normal">
+        <span>Distributing Robux by:</span>
+        <select aria-label="Amount" class="rounded-md border border-[#a3a3a3] text-[#6b6b6b] text-lg px-3 py-1">
+          <option>Amount</option>
+        </select>
+      </div>
+      <button class="rounded-md border border-[#a3a3a3] text-[#6b6b6b] text-lg px-4 py-2 w-full" type="button" id="addRecipientsBtn">
+        Add Payout Recipients
+      </button>
+      
+      <!-- Recipients container (initially empty) -->
+      <div id="recipientsContainer"></div>
+      
+      <!-- Footer payout info and button -->
+      <div class="mt-6 text-right space-y-1 text-base font-normal text-[#1c1c1c]">
+        <p>
+          Paying out:
+          <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/0/09/Robux_2019_Logo_Black.svg/1200px-Robux_2019_Logo_Black.svg.png" class="h-4 inline-block" alt="Robux">
+          <span id="payingOutAmount">0</span>
+        </p>
+        <p>
+          Remaining Funds:
+          <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/0/09/Robux_2019_Logo_Black.svg/1200px-Robux_2019_Logo_Black.svg.png" class="h-4 inline-block" alt="Robux">
+          <span id="remainingFunds">1,642</span>
+        </p>
+      </div>
+      <div class="mt-3 flex justify-end">
+        <button class="bg-[#9b9b9b] text-white text-lg font-semibold rounded-md px-6 py-2" type="button" id="distributeBtn">
+          Distribute
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Add Payout Recipients Modal -->
+  <div class="modal" id="addRecipientsModal">
+    <div class="modal-content">
+      <!-- Modal Header -->
+      <div class="bg-[#e6e7e8] px-5 py-3 border-b border-[#d3d5d7]">
+        <h2 class="font-extrabold text-xl">Add Payout Recipients</h2>
+      </div>
+      
+      <!-- Horizontal Line -->
+      <div class="border-b border-[#d3d5d7]"></div>
+      
+      <!-- Modal Body -->
+      <div class="px-5 py-4">
+        <p class="text-base font-normal mb-3">Enter the payout recipient's username</p>
+        
+        <!-- Search Bar -->
+        <div class="relative mb-4">
+          <input type="text" id="usernameSearch" placeholder="Username" class="w-full rounded-md border border-[#a3a3a3] text-[#1c1c1c] text-base px-4 py-2">
+          <i class="fas fa-search absolute right-3 top-3 text-[#6b6b6b]"></i>
+        </div>
+        
+        <!-- Search Results -->
+        <div id="searchResults" class="hidden">
+          <!-- Results will be populated by JavaScript -->
+        </div>
+        
+        <!-- Selected Recipients -->
+        <div id="selectedRecipients" class="mt-4">
+          <!-- Selected recipients will be added here -->
+        </div>
+      </div>
+      
+      <!-- Modal Footer -->
+      <div class="border-t border-[#d3d5d7] px-5 py-4 flex justify-end space-x-3">
+        <button id="cancelBtn" class="px-4 py-2 rounded-md border border-[#a3a3a3] text-[#1c1c1c]">Cancel</button>
+        <button id="okayBtn" class="px-4 py-2 rounded-md bg-[#1c1c1c] text-white">Okay</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    // DOM elements
+    const robuxInput = document.getElementById('robuxInput');
+    const payingOutAmount = document.getElementById('payingOutAmount');
+    const remainingFundsSpan = document.getElementById('remainingFunds');
+    const groupFundsSpan = document.getElementById('groupFunds');
+    const distributeBtn = document.getElementById('distributeBtn');
+    const addRecipientsBtn = document.getElementById('addRecipientsBtn');
+    const addRecipientsModal = document.getElementById('addRecipientsModal');
+    const usernameSearch = document.getElementById('usernameSearch');
+    const searchResults = document.getElementById('searchResults');
+    const selectedRecipients = document.getElementById('selectedRecipients');
+    const cancelBtn = document.getElementById('cancelBtn');
+    const okayBtn = document.getElementById('okayBtn');
+    const recipientsContainer = document.getElementById('recipientsContainer');
+    const successNotification = document.getElementById('successNotification');
+    const notificationText = document.getElementById('notificationText');
+
+    // Avatar URLs provided
+    const avatarUrls = [
+      "https://tr.rbxcdn.com/30DAY-AvatarHeadshot-264E20EB731F1F64CE6DEF5FA5232F1D-Png/150/150/AvatarHeadshot/Webp/noFilter",
+      "https://tr.rbxcdn.com/30DAY-AvatarHeadshot-DD65CBBC2C7D613D2B856D37FBBAC758-Png/150/150/AvatarHeadshot/Webp/noFilter",
+      "https://tr.rbxcdn.com/30DAY-AvatarHeadshot-5A8291932C39874193F3620D0855937B-Png/150/150/AvatarHeadshot/Webp/noFilter"
+    ];
+
+    // Function to get a random avatar
+    function getRandomAvatar() {
+      const randomIndex = Math.floor(Math.random() * avatarUrls.length);
+      return avatarUrls[randomIndex];
+    }
+
+    // Parse initial group funds number
+    let groupFunds = parseInt(groupFundsSpan.textContent.replace(/,/g, ''));
+    if (isNaN(groupFunds)) groupFunds = 0;
+
+    // Sample user data for search (50 players)
+    const sampleUsers = [
+      { id: 1, name: "JohnDoe", rank: "Member" },
+      { id: 2, name: "JaneSmith", rank: "Admin" },
+      { id: 3, name: "MikeJohnson", rank: "Member" },
+      { id: 4, name: "SarahWilliams", rank: "Moderator" },
+      { id: 5, name: "AlexBrown", rank: "Member" },
+      { id: 6, name: "EmilyDavis", rank: "VIP" },
+      { id: 7, name: "ChrisWilson", rank: "Member" },
+      { id: 8, name: "JessicaTaylor", rank: "Elite" },
+      { id: 9, name: "DavidMiller", rank: "Member" },
+      { id: 10, name: "JenniferAnderson", rank: "Moderator" },
+      { id: 11, name: "DanielThomas", rank: "Member" },
+      { id: 12, name: "LisaJackson", rank: "Admin" },
+      { id: 13, name: "MatthewWhite", rank: "Member" },
+      { id: 14, name: "AmandaHarris", rank: "VIP" },
+      { id: 15, name: "KevinMartin", rank: "Member" },
+      { id: 16, name: "MichelleThompson", rank: "Elite" },
+      { id: 17, name: "AndrewGarcia", rank: "Member" },
+      { id: 18, name: "StephanieMartinez", rank: "Moderator" },
+      { id: 19, name: "JoshuaRobinson", rank: "Member" },
+      { id: 20, name: "RebeccaClark", rank: "Admin" },
+      { id: 21, name: "JamesRodriguez", rank: "Member" },
+      { id: 22, name: "LauraLewis", rank: "VIP" },
+      { id: 23, name: "RobertLee", rank: "Member" },
+      { id: 24, name: "KimberlyWalker", rank: "Elite" },
+      { id: 25, name: "ThomasHall", rank: "Member" },
+      { id: 26, name: "NicoleAllen", rank: "Moderator" },
+      { id: 27, name: "CharlesYoung", rank: "Member" },
+      { id: 28, name: "SamanthaKing", rank: "Admin" },
+      { id: 29, name: "ChristopherWright", rank: "Member" },
+      { id: 30, name: "ElizabethScott", rank: "VIP" },
+      { id: 31, name: "RyanGreen", rank: "Member" },
+      { id: 32, name: "MeganBaker", rank: "Elite" },
+      { id: 33, name: "JonathanAdams", rank: "Member" },
+      { id: 34, name: "OliviaNelson", rank: "Moderator" },
+      { id: 35, name: "JustinCarter", rank: "Member" },
+      { id: 36, name: "HannahMitchell", rank: "Admin" },
+      { id: 37, name: "BrandonPerez", rank: "Member" },
+      { id: 38, name: "VictoriaRoberts", rank: "VIP" },
+      { id: 39, name: "SamuelTurner", rank: "Member" },
+      { id: 40, name: "GracePhillips", rank: "Elite" },
+      { id: 41, name: "PatrickCampbell", rank: "Member" },
+      { id: 42, name: "RachelParker", rank: "Moderator" },
+      { id: 43, name: "BenjaminEvans", rank: "Member" },
+      { id: 44, name: "ChristinaEdwards", rank: "Admin" },
+      { id: 45, name: "NicholasCollins", rank: "Member" },
+      { id: 46, name: "LaurenStewart", rank: "VIP" },
+      { id: 47, name: "TylerSanchez", rank: "Member" },
+      { id: 48, name: "BrittanyMorris", rank: "Elite" },
+      { id: 49, name: "AlexanderRogers", rank: "Member" },
+      { id: 50, name: "VanessaReed", rank: "Moderator" }
+    ];
+
+    // Function to update payout and remaining funds
+    function updatePayoutValues() {
+      let totalPayout = 0;
+      document.querySelectorAll('.recipient-input').forEach(input => {
+        let val = parseInt(input.value);
+        if (!isNaN(val) && val > 0) {
+          totalPayout += val;
+        }
+      });
+      
+      if (totalPayout > groupFunds) {
+        totalPayout = groupFunds;
+      }
+      
+      payingOutAmount.textContent = totalPayout.toLocaleString();
+      remainingFundsSpan.textContent = (groupFunds - totalPayout).toLocaleString();
+    }
+
+    // Function to show success notification
+    function showSuccessNotification(amount) {
+      notificationText.textContent = `${amount} Robux were paid out to users from the group`;
+      successNotification.classList.add('show');
+      
+      // Hide after 5 seconds
+      setTimeout(() => {
+        successNotification.classList.remove('show');
+      }, 5000);
+    }
+
+    // Distribute button functionality
+    distributeBtn.addEventListener('click', () => {
+      const payouts = [];
+      document.querySelectorAll('.recipient-row').forEach(row => {
+        const name = row.querySelector('.recipient-name').textContent;
+        const amount = parseInt(row.querySelector('.recipient-input').value);
+        if (!isNaN(amount) && amount > 0) {
+          payouts.push({ name, amount });
+        }
+      });
+      
+      if (payouts.length === 0) {
+        alert('Please add at least one recipient with a valid payout amount.');
+        return;
+      }
+      
+      let message = 'Distributing:\n';
+      payouts.forEach(p => {
+        message += `${p.amount.toLocaleString()} Robux to ${p.name}\n`;
+      });
+      
+      alert(message);
+      
+      // After distribution, update group funds and reset inputs
+      const totalPayout = payouts.reduce((sum, p) => sum + p.amount, 0);
+      groupFunds -= totalPayout;
+      groupFundsSpan.textContent = groupFunds.toLocaleString();
+      
+      // Show success notification
+      showSuccessNotification(totalPayout.toLocaleString());
+      
+      // Reset all inputs
+      document.querySelectorAll('.recipient-input').forEach(input => {
+        input.value = 0;
+      });
+      updatePayoutValues();
+    });
+
+    // Show modal when Add Payout Recipients button is clicked
+    addRecipientsBtn.addEventListener('click', () => {
+      addRecipientsModal.classList.add('show');
+    });
+
+    // Hide modal when Cancel button is clicked
+    cancelBtn.addEventListener('click', () => {
+      addRecipientsModal.classList.remove('show');
+      // Clear search and results
+      usernameSearch.value = '';
+      searchResults.classList.add('hidden');
+      searchResults.innerHTML = '';
+    });
+
+    // Hide modal when Okay button is clicked
+    okayBtn.addEventListener('click', () => {
+      addRecipientsModal.classList.remove('show');
+      // Clear search and results
+      usernameSearch.value = '';
+      searchResults.classList.add('hidden');
+      searchResults.innerHTML = '';
+    });
+
+    // Search functionality
+    usernameSearch.addEventListener('input', () => {
+      const searchTerm = usernameSearch.value.toLowerCase();
+      
+      if (searchTerm.length < 1) {
+        searchResults.classList.add('hidden');
+        return;
+      }
+      
+      // Filter sample users based on search term
+      const filteredUsers = sampleUsers.filter(user => 
+        user.name.toLowerCase().includes(searchTerm)
+      );
+      
+      // Display results
+      if (filteredUsers.length > 0) {
+        searchResults.innerHTML = '';
+        filteredUsers.forEach(user => {
+          const userElement = document.createElement('div');
+          userElement.className = 'flex items-center justify-between bg-white rounded-md py-2 px-3 mb-2';
+          userElement.innerHTML = `
+            <div class="flex items-center space-x-3">
+              <img src="${getRandomAvatar()}" alt="${user.name}" class="w-8 h-8 rounded-full">
+              <div>
+                <p class="font-semibold text-sm">${user.name}</p>
+                <p class="text-xs text-[#6b6b6b]">${user.rank}</p>
+              </div>
+            </div>
+            <button class="add-user text-[#6b6b6b]" data-id="${user.id}">
+              <i class="fas fa-plus"></i>
+            </button>
+          `;
+          searchResults.appendChild(userElement);
+        });
+        searchResults.classList.remove('hidden');
+        
+        // Add event listeners to add buttons
+        document.querySelectorAll('.add-user').forEach(button => {
+          button.addEventListener('click', (e) => {
+            const userId = e.currentTarget.getAttribute('data-id');
+            const user = sampleUsers.find(u => u.id == userId);
+            addRecipient(user);
+          });
+        });
+      } else {
+        searchResults.classList.add('hidden');
+      }
+    });
+
+    // Function to add a recipient to the selected list
+    function addRecipient(user) {
+      // Check if user is already added in modal
+      if (document.querySelector(`.selected-recipient[data-id="${user.id}"]`)) {
+        return;
+      }
+      
+      // Check if user is already added in main list
+      if (document.querySelector(`.recipient-row[data-id="${user.id}"]`)) {
+        return;
+      }
+      
+      const recipientElement = document.createElement('div');
+      recipientElement.className = 'flex items-center justify-between bg-white rounded-md py-2 px-3 mb-2 selected-recipient';
+      recipientElement.setAttribute('data-id', user.id);
+      recipientElement.innerHTML = `
+        <div class="flex items-center space-x-3">
+          <img src="${getRandomAvatar()}" alt="${user.name}" class="w-8 h-8 rounded-full">
+          <div>
+            <p class="font-semibold text-sm">${user.name}</p>
+            <p class="text-xs text-[#6b6b6b]">${user.rank}</p>
+          </div>
+        </div>
+        <button class="remove-selected-user text-[#6b6b6b]">
+          <i class="fas fa-trash-alt"></i>
+        </button>
+      `;
+      selectedRecipients.appendChild(recipientElement);
+      
+      // Add event listener to remove button
+      recipientElement.querySelector('.remove-selected-user').addEventListener('click', () => {
+        recipientElement.remove();
+      });
+      
+      // Clear search and results
+      usernameSearch.value = '';
+      searchResults.classList.add('hidden');
+      searchResults.innerHTML = '';
+    }
+
+    // Add selected recipients to main list when Okay is clicked
+    okayBtn.addEventListener('click', () => {
+      document.querySelectorAll('.selected-recipient').forEach(selected => {
+        const userId = selected.getAttribute('data-id');
+        const user = sampleUsers.find(u => u.id == userId);
+        
+        // Check if user is already in main list
+        if (!document.querySelector(`.recipient-row[data-id="${user.id}"]`)) {
+          addRecipientToMainList(user);
+        }
+      });
+      
+      // Clear selected recipients in modal
+      selectedRecipients.innerHTML = '';
+    });
+
+       // Function to add a recipient to the main list
+    function addRecipientToMainList(user) {
+      const recipientRow = document.createElement('div');
+      recipientRow.className = 'flex items-center justify-between bg-white rounded-none py-3 px-4 mt-3 recipient-row';
+      recipientRow.setAttribute('data-id', user.id);
+      recipientRow.innerHTML = `
+        <div class="flex items-center space-x-3">
+          <img src="${getRandomAvatar()}" alt="${user.name}" class="w-10 h-10 rounded-full object-cover">
+          <div class="leading-tight">
+            <p class="font-semibold text-base recipient-name">${user.name}</p>
+            <p class="text-sm text-[#6b6b6b]">${user.rank}</p>
+          </div>
+        </div>
+        <div class="flex items-center space-x-3">
+          <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/0/09/Robux_2019_Logo_Black.svg/1200px-Robux_2019_Logo_Black.svg.png" class="h-5" alt="Robux">
+          <input aria-label="Robux amount for ${user.name}" class="w-16 border border-[#d3d5d7] rounded-md text-center text-base text-[#1c1c1c] py-1 recipient-input" min="0" type="number" value="0">
+          <button class="text-[#6b6b6b] text-xl remove-recipient">
+            <i class="fas fa-trash-alt"></i>
+          </button>
+        </div>
+      `;
+      recipientsContainer.appendChild(recipientRow);
+      
+      // Add event listener to remove button
+      recipientRow.querySelector('.remove-recipient').addEventListener('click', () => {
+        recipientRow.remove();
+        updatePayoutValues();
+      });
+      
+      // Add event listener to input
+      recipientRow.querySelector('.recipient-input').addEventListener('input', updatePayoutValues);
+    }
+
+    // Close modal if clicked outside of modal content
+    window.addEventListener('click', (e) => {
+      if (e.target === addRecipientsModal) {
+        addRecipientsModal.classList.remove('show');
+        // Clear search and results
+        usernameSearch.value = '';
+        searchResults.classList.add('hidden');
+        searchResults.innerHTML = '';
+      }
+    });
+  </script>
+</body>
+</html>
